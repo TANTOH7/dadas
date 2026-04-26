@@ -1,0 +1,97 @@
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background-color: #ffeff2; /* Fond rose très doux */
+    overflow: hidden; /* Cache les coeurs qui sortent de l'écran */
+    font-family: Arial, sans-serif;
+}
+
+.valentine-card {
+    text-align: center;
+    background: white;
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(255, 105, 180, 0.4);
+    z-index: 10;
+    position: relative;
+    max-width: 90%;
+}
+
+.instruction {
+    font-family: 'Dancing Script', cursive;
+    font-size: 24px;
+    color: #ff4d6d;
+    margin-bottom: 15px;
+    animation: bounce 2s infinite;
+}
+
+.bouton-invisible {
+    background: none;
+    border: none;
+    cursor: pointer;
+    outline: none;
+    padding: 0; /* Important pour que l'emoji soit la seule chose cliquable */
+}
+
+.coeur-emoji {
+    font-size: 100px;
+    display: inline-block;
+    cursor: pointer;
+    animation: beat 1.2s infinite; /* Le cœur bat tout seul */
+    transition: transform 0.2s ease-out;
+}
+
+.coeur-emoji:hover {
+    transform: scale(1.1); /* Grossit un peu au survol */
+}
+
+.message-romantique {
+    font-family: 'Dancing Script', cursive;
+    font-size: 28px;
+    color: #d63384;
+    line-height: 1.6;
+    margin-top: 30px;
+    min-height: 80px; /* Évite un saut quand le texte apparaît */
+    text-shadow: 1px 1px 3px rgba(0,0,0,0.1);
+}
+
+.revelation-lieu {
+    opacity: 0;
+    transform: translateY(20px); /* Commence un peu plus bas */
+    transition: all 2s ease-out; /* Animation douce de 2 secondes */
+    text-align: center;
+    font-weight: bold;
+    color: #ff4d6d;
+    font-size: 20px;
+    margin-top: 25px;
+}
+
+/* Style pour les cœurs animés qui volent */
+.heart {
+    position: absolute;
+    color: #ff4d6d;
+    font-size: 20px;
+    user-select: none;
+    animation: fly 5s linear forwards; /* Vol plus lent */
+    pointer-events: none; /* Pour ne pas bloquer les clics */
+}
+
+@keyframes fly {
+    to {
+        transform: translateY(-100vh) translateX(calc(var(--rand-x) * 1px)) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes beat {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
